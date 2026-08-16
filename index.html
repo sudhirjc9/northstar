@@ -332,13 +332,487 @@ function blank(){
   return { v:2, goals:[], milestones:[], tasks:[], assoc:{},
            settings:{ theme:'auto', lastPlanned:null, onboarded:false, demo:false } };
 }
+
+/* Seeded from skill_proficiency_matrix 10.xlsx — the ten 6-Month Targets as
+   long-term goals, their tier rungs (verbatim descriptions from the Skills
+   Matrix) as short-term steps, and the two real Progress Log sessions.
+   Nothing is pre-ticked: every tier status in the workbook is Not Started. */
+function seedFromWorkbook(){ return {
+ "v": 2,
+ "goals": [
+  {
+   "id": "garmgicv2v30",
+   "title": "ARM GICv2/v3",
+   "tier": "Not Started → Medium",
+   "target": 100,
+   "keywords": "gic gicv2 gicv3 distributor redistributor cpu interface spi ppi sgi irq interrupt gicd gicc icc affinity its lpi vgic preemption priority routing",
+   "note": "Sprint 1–2 · PRIORITY GAP. Build a GICv2 TLM model first, then layer GICv3 redistributor/affinity. Pairs naturally with your existing PLIC/CLINT RISC-V work.",
+   "slot": 0,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-08-28",
+   "archived": false
+  },
+  {
+   "id": "garmcoresight1",
+   "title": "ARM CoreSight",
+   "tier": "Not Started → Medium",
+   "target": 100,
+   "keywords": "coresight dap etm funnel replicator etb tpiu atb cti ctm trace debug timestamp topology sink",
+   "note": "Sprint 5–6 · PRIORITY GAP. Start with the debug-access path and ETM basics; you don't need to model all of CoreSight, but be conversant in topology + trace flow.",
+   "slot": 1,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-09-27",
+   "archived": false
+  },
+  {
+   "id": "garmfastmodelse2",
+   "title": "ARM Fast Models / EVS / CADI",
+   "tier": "Not Started → Medium",
+   "target": 105,
+   "keywords": "fast models fastmodel evs exported virtual subsystem cadi arm cpu model transactor integration eval",
+   "note": "Sprint 7–8 · PRIORITY GAP and arguably the highest-leverage of the three: it's the bridge between your SystemC skill and real ARM-CPU platforms. Get hands-on EVS+TLM integration if any eval access exists.",
+   "slot": 2,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-10-27",
+   "archived": false
+  },
+  {
+   "id": "gsystemctlm20at3",
+   "title": "SystemC / TLM-2.0 (AT)",
+   "tier": "Medium → Advanced",
+   "target": 85,
+   "keywords": "systemc tlm socket payload transport nb_transport b_transport phase quantum keeper temporal decoupling dmi sc_module sc_thread sc_method delta interconnect arbitration one_writer mailbox qbox",
+   "note": "Sprint 3–4 · Strong overall. Push AT + temporal-decoupling depth and a multi-master interconnect capstone to claim 'Advanced' honestly.",
+   "slot": 3,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-09-27",
+   "archived": false
+  },
+  {
+   "id": "gambaaxiahbapb4",
+   "title": "AMBA AXI / AHB / APB",
+   "tier": "Basic → Advanced",
+   "target": 130,
+   "keywords": "axi ahb apb amba burst channel handshake outstanding ordering qos exclusive transactor router arbiter interconnect protocol",
+   "note": "Sprint 3–4 · Build an explicit AXI-channel TLM model to claim 'High' confidently.",
+   "slot": 4,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-09-27",
+   "archived": false
+  },
+  {
+   "id": "gvpsimulationqe5",
+   "title": "VP Simulation & QEMU",
+   "tier": "Medium → Advanced",
+   "target": 80,
+   "keywords": "qemu qom tcg machine model device tree dts virt uart ns16550 smp jit translation block gem5 kernel boot",
+   "note": "Sprint 7–8 · Solid. To hit Advanced, author a complete custom machine model and be able to whiteboard TCG translation-block flow.",
+   "slot": 5,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-10-27",
+   "archived": false
+  },
+  {
+   "id": "gambachi6",
+   "title": "AMBA CHI",
+   "tier": "Not Started → Basic",
+   "target": 50,
+   "keywords": "chi coherent hub interface coherence snoop flit channel request response vip protocol checker",
+   "note": "Sprint 9–10 · Real depth gap vs AXI. Study after AXI model is built; pairs with your coherence-protocol arch study.",
+   "slot": 6,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-11-26",
+   "archived": false
+  },
+  {
+   "id": "gsignalprocessi7",
+   "title": "Signal Processing (ADI)",
+   "tier": "Medium → Advanced",
+   "target": 75,
+   "keywords": "signal processing adc dac sampling nyquist snr sfdr enob quantization noise fft converter transceiver rf mixed signal",
+   "note": "Sprint 1–2 · Good targeted prep for ADI. Keep ENOB/SFDR/converter-architecture answers crisp; this is your ADI edge.",
+   "slot": 7,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-08-28",
+   "archived": false
+  },
+  {
+   "id": "gdsainterviewup8",
+   "title": "DSA (interview upkeep)",
+   "tier": "In Progress → Maintain",
+   "target": 60,
+   "keywords": "dsa algorithm data structure array tree graph hashing recursion dynamic programming leetcode complexity pattern problem",
+   "note": "Ongoing · Maintain via spaced reps. At senior level, prioritize clean communication of approach over exotic algorithms.",
+   "slot": 8,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-12-28",
+   "archived": false
+  },
+  {
+   "id": "gleadershipstor9",
+   "title": "Leadership storytelling",
+   "tier": "Not Started → Ready",
+   "target": 95,
+   "keywords": "star story leadership behavioral interview mentoring conflict influence stakeholder mock narrative",
+   "note": "Sprint 9–10 · Sr Staff bar; convert the artifacts above into STAR stories",
+   "slot": 9,
+   "headStart": 0,
+   "startDate": "2026-06-29",
+   "targetDate": "2026-11-26",
+   "archived": false
+  }
+ ],
+ "milestones": [
+  {
+   "id": "m001",
+   "goalId": "garmgicv2v30",
+   "title": "Basic tier — Understand SPIs/PPIs/SGIs, the distributor vs CPU-interface split, and the basic interrupt lifecycle (pending->active->deactivate).",
+   "points": 35,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m002",
+   "goalId": "garmgicv2v30",
+   "title": "Medium tier — Model GICv2 register-level behavior (GICD/GICC), priority/preemption, and IRQ delivery into a CPU model; configure routing.",
+   "points": 50,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m003",
+   "goalId": "garmgicv2v30",
+   "title": "Checkpoint M2 (2026-08-28) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m004",
+   "goalId": "garmcoresight1",
+   "title": "Basic tier — Know what CoreSight is for: debug + trace, and the major blocks (DAP, ETM, funnel, ETB/TPIU) at a block-diagram level.",
+   "points": 35,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m005",
+   "goalId": "garmcoresight1",
+   "title": "Medium tier — Trace the debug access path (DAP -> APB debug bus), understand ETM trace generation, and how a debugger attaches via CoreSight.",
+   "points": 50,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m006",
+   "goalId": "garmcoresight1",
+   "title": "Checkpoint M3 (2026-09-27) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m007",
+   "goalId": "garmfastmodelse2",
+   "title": "Basic tier — Know what Fast Models are (ARM's signed CPU models), what EVS (Exported Virtual Subsystem) means, and where CADI fits as the debug/inspection interface.",
+   "points": 35,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m008",
+   "goalId": "garmfastmodelse2",
+   "title": "Medium tier — Integrate a Fast Model CPU into a SystemC platform via EVS, connect TLM-2.0 transactors, and use CADI for register/memory inspection.",
+   "points": 55,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m009",
+   "goalId": "garmfastmodelse2",
+   "title": "Checkpoint M4 (2026-10-27) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m010",
+   "goalId": "gsystemctlm20at3",
+   "title": "Advanced tier — Author AT models with phase/timing (nb_transport_fw/bw), apply temporal decoupling + quantum keeper, build multi-master interconnects with arbitration, and debug SC_ONE_WRITER / race conditions in a payload-pooled platform.",
+   "points": 70,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m011",
+   "goalId": "gsystemctlm20at3",
+   "title": "Checkpoint M3 (2026-09-27) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m012",
+   "goalId": "gambaaxiahbapb4",
+   "title": "Medium tier — AXI read/write channels, bursts, APB peripheral interfacing, and TLM models capturing protocol behavior.",
+   "points": 50,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m013",
+   "goalId": "gambaaxiahbapb4",
+   "title": "Advanced tier — Advanced AXI features (QoS, exclusive access, ordering) and accurate AXI-to-TLM transactors.",
+   "points": 65,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m014",
+   "goalId": "gambaaxiahbapb4",
+   "title": "Checkpoint M3 (2026-09-27) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m015",
+   "goalId": "gvpsimulationqe5",
+   "title": "Advanced tier — Author a full machine model, reason about TCG/JIT internals, model SMP multi-core, and articulate gem5-style cycle-approximate vs TLM-AT timing trade-offs.",
+   "points": 65,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m016",
+   "goalId": "gvpsimulationqe5",
+   "title": "Checkpoint M4 (2026-10-27) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m017",
+   "goalId": "gambachi6",
+   "title": "Basic tier — Know CHI's purpose and where it sits vs AXI (coherent interconnect).",
+   "points": 35,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m018",
+   "goalId": "gambachi6",
+   "title": "Checkpoint M5 (2026-11-26) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m019",
+   "goalId": "gsignalprocessi7",
+   "title": "Advanced tier — ADC/DAC architecture trade-offs, noise/distortion analysis for RF converters, and the mixed-signal modeling implications.",
+   "points": 60,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m020",
+   "goalId": "gsignalprocessi7",
+   "title": "Checkpoint M2 (2026-08-28) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m021",
+   "goalId": "gdsainterviewup8",
+   "title": "Spaced-rep set across the 24 topic sheets",
+   "points": 20,
+   "requiresEvidence": false,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m022",
+   "goalId": "gdsainterviewup8",
+   "title": "Re-solve the patterns that went cold",
+   "points": 20,
+   "requiresEvidence": false,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m023",
+   "goalId": "gdsainterviewup8",
+   "title": "Mock: explain the approach cleanly, under time",
+   "points": 20,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m024",
+   "goalId": "gleadershipstor9",
+   "title": "Draft STAR stories from the capstones above",
+   "points": 30,
+   "requiresEvidence": false,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m025",
+   "goalId": "gleadershipstor9",
+   "title": "Tighten each one to two minutes, out loud",
+   "points": 25,
+   "requiresEvidence": false,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m026",
+   "goalId": "gleadershipstor9",
+   "title": "Mock interview round",
+   "points": 25,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  },
+  {
+   "id": "m027",
+   "goalId": "gleadershipstor9",
+   "title": "Checkpoint M5 (2026-11-26) — evidence in hand",
+   "points": 15,
+   "requiresEvidence": true,
+   "evidence": "",
+   "done": false,
+   "doneAt": null,
+   "createdAt": "2026-06-29"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "imp0",
+   "title": "Read GICv2 distributor/CPU-interface section; sketched SPI/PPI/SGI lifecycle",
+   "goalId": "garmgicv2v30",
+   "milestoneId": null,
+   "points": 2,
+   "kind": "learn",
+   "date": "2026-06-29",
+   "done": true,
+   "doneAt": "2026-06-29",
+   "repeat": "none"
+  },
+  {
+   "id": "imp1",
+   "title": "Prototyped nb_transport AT phases on the mailbox model",
+   "goalId": "gsystemctlm20at3",
+   "milestoneId": null,
+   "points": 3,
+   "kind": "build",
+   "date": "2026-06-29",
+   "done": true,
+   "doneAt": "2026-06-29",
+   "repeat": "none"
+  }
+ ],
+ "assoc": {},
+ "settings": {
+  "theme": "auto",
+  "lastPlanned": null,
+  "onboarded": true,
+  "demo": false,
+  "source": "skill_proficiency_matrix 10.xlsx"
+ }
+}; }
+
 function load(){
   try{
     localStorage.setItem('__t','1'); localStorage.removeItem('__t');
     const raw = localStorage.getItem(KEY);
-    S = raw ? JSON.parse(raw) : blank();
-  }catch(e){ memoryOnly = true; S = blank(); }
-  if(!S || !S.goals) S = blank();
+    S = raw ? JSON.parse(raw) : seedFromWorkbook();
+  }catch(e){ memoryOnly = true; S = seedFromWorkbook(); }
+  if(!S || !S.goals) S = seedFromWorkbook();
   if(!S.settings) S.settings = blank().settings;
 }
 function save(){
@@ -1146,16 +1620,28 @@ function openSettings(){
     el('span',{html:ICO.chev, style:'color:var(--muted)'})]));
 
   body.appendChild(el('button',{class:'rowbtn', onclick:()=>{
+    if(!confirm('Reset to the plan as it came out of the workbook? Anything you have ticked off since will be lost.')) return;
+    S = seedFromWorkbook(); save(); closeSheet(); renderAll(); toast('Plan reloaded from the workbook');
+  }},[
+    el('div',{class:'rl'},[el('div',{text:'Reload plan from workbook'}),
+      el('div',{class:'rd', text:'The 10 targets, 27 steps and 2 logged sessions, all back at zero'})]),
+    el('span',{html:ICO.chev, style:'color:var(--muted)'})]));
+
+  body.appendChild(el('button',{class:'rowbtn', onclick:()=>{
     if(!confirm('Erase every goal, step and task?')) return;
     S = blank(); save(); closeSheet(); renderAll(); toast('Everything cleared');
   }},[
     el('div',{class:'rl'},[el('div',{text:'Clear everything', style:'color:var(--critical)'}),
-      el('div',{class:'rd', text:'Back to an empty app'})]),
+      el('div',{class:'rd', text:'Back to a completely empty app'})]),
     el('span',{html:ICO.chev, style:'color:var(--muted)'})]));
 
   body.appendChild(el('hr',{class:'sep'}));
   body.appendChild(el('div',{class:'sec', text:'About your data'}));
   body.appendChild(el('div',{class:'hint', html:
+    'Seeded from <b>skill_proficiency_matrix 10.xlsx</b> — the ten 6-Month Targets, their tier rungs (descriptions '+
+    'copied verbatim from the Skills Matrix), the dated M2–M5 checkpoints, and the two sessions in your Progress Log. '+
+    'Window 29 Jun → 28 Dec 2026. Nothing else was pre-ticked, because every tier in the workbook reads Not Started.'+
+    '<br><br>'+
     'Everything is stored by your browser on this device only. There is no account, no server, nothing leaves the page. '+
     'Clearing your browser data will erase it, so export a backup now and then.<br><br>Storage right now: '+
     (memoryOnly ? '<b style="color:var(--critical)">blocked</b> — this tab won’t remember anything. Try a normal (non-private) window.'
